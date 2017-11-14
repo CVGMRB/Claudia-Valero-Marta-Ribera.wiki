@@ -1,4 +1,4 @@
-**Climb-Blind**
+### **Climb-Blind**
 
 Happens to be, that in our team we practice climbing and we realized that its not a very popular sport for handicap people. We understand that depending of this handicap could be imposible to climb, but in the other hand, we thought about blind people and thought, why not?
 
