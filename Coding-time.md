@@ -2,6 +2,93 @@ First of all we will set the code for the Arduino nº1 wich will control the pre
 This is the code we use to do so with Arduino nº1 where we'll also intall the two press buttons that the user is going to wear in the globes.
 
 ```javascript
+int val;
+int but1 = 13;
+int but2 = 11;
+int buttonState1 = 0;
+int buttonState2 = 0;
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+  pinMode(but1, INPUT);
+  pinMode(but2, INPUT);
+}
+
+void loop() {
+  buttonState1 = digitalRead(but1);
+  buttonState2 = digitalRead(but2);
+
+  if (buttonState1 == HIGH && buttonState2 == HIGH) {
+    // 2 hands holds
+    Serial.println("twoholds");
+  }
+
+
+  if (buttonState2 == LOW && buttonState1 == HIGH) {
+    // 1 hand hold
+    Serial.println("right");
+  }
+
+  if (buttonState1 == LOW && buttonState2 == HIGH) {
+    // 1 hand hold
+    Serial.println("left");
+  }
+
+if (buttonState1 == LOW && buttonState2 == LOW) {
+  Serial.println("d");
+  }
+}
+```
+Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
+```javascript
+#include "pitches.h"
+
+int val;
+void setup() {
+  // put your setup code here, to run once:
+  Serial.begin(9600);
+}
+
+void loop() {
+  // buzzers attached to a climbing hold
+  if (Serial.available()) {
+    val = Serial.read();
+    if (val == 'A') {
+      tone(4, 2500);
+      noTone(5);
+      noTone(6);
+      noTone(7);
+    }
+    if (val == 'F') {
+      tone(5, 2500);
+      noTone(4);
+      noTone(6);
+      noTone(7);
+    }
+    if (val == 'C') {
+      tone (6, 2500);
+      noTone(5);
+      noTone(4);
+      noTone(7);
+    }
+    if (val == 'D') {
+      tone(7, 2500);
+      noTone(5);
+      noTone(6);
+      noTone(4);
+    }
+    if (val == 'E') { //condition to stop beeping
+      noTone(4);
+      noTone(5);
+      noTone(6);
+      noTone(7);
+    }
+  }
+}
+````
+Then, we program all the code in processing for reading the information from de Arduino nº1 and to send all the information necessary to make the components intalled in the Arduino nº2 work.
+
+```javascript
 // Learning Processing
 // Daniel Shiffman
 // http://www.learningprocessing.com
@@ -162,11 +249,11 @@ void draw() {
 }
 ```
 
-Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
+
 
 FOTO CODIGO ARDUINO ZUMBADORES
 
-Then, we program all the code in processing for reading the information from de Arduino nº1 and to send all the information necessary to make the components intalled in the Arduino nº2 work.
+
 
 FOTO CODIGO PORCESSING
 
