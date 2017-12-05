@@ -111,9 +111,9 @@ float b1;
 float b2;
 float g1;
 float g2;
-float[][] holds = {{0, 0}, {320, 0}, {320, 240}, {0, 240}}; // we set the x,y position of
-float[] distances = {1000, 1000, 1000, 1000};      //every climbing hold we set on the wall
-
+float[][] holds = {{0, 0}, {320, 0}, {320, 240}, {0, 240}};//we set the x,y position
+float[] distances = {1000, 1000, 1000, 1000}; //of every climbing hold we set 
+                                              // on the wall
 void setup() {
   size(320, 240);
   String portName = Serial.list()[0];
