@@ -8,16 +8,15 @@ int but2 = 11;
 int buttonState1 = 0;
 int buttonState2 = 0;
 void setup() {
-  // put your setup code here, to run once:
   Serial.begin(9600);
   pinMode(but1, INPUT);
   pinMode(but2, INPUT);
 }
 
 void loop() {
-  buttonState1 = digitalRead(but1);
+  buttonState1 = digitalRead(but1); 
   buttonState2 = digitalRead(but2);
-
+  // conditions to initiate the color tracking
   if (buttonState1 == HIGH && buttonState2 == HIGH) {
     // 2 hands holds
     Serial.println("twoholds");
@@ -45,7 +44,6 @@ Next we will set the code in Arduino nº2 to make the buzzers beep when the hand
 
 int val;
 void setup() {
-  // put your setup code here, to run once:
   Serial.begin(9600);
 }
 
