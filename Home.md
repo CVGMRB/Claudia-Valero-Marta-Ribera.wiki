@@ -5,4 +5,7 @@ We are two ELISAVA students trying to do something cool and meaninful with ardui
 [Our project](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/Our-Project)
 
 
+[What hard-ware do we need?](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/What-hard-ware-do-we-need%3F)
+
+
 [Code time](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/Projects)
