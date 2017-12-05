@@ -118,8 +118,8 @@ void setup() {
   size(320, 240);
   String portName = Serial.list()[0];
   print(portName);
-  myPort = new Serial(this, "/dev/cu.usbmodem1411", 9600); //Arduino nº1 the one with the buttons
-  myPort2 = new Serial(this, "/dev/cu.usbmodem1421", 9600); // Arduino nº1 the one with the buzzers
+  myPort = new Serial(this, "/dev/cu.usbmodem1411", 9600); //Arduino nº1 
+  myPort2 = new Serial(this, "/dev/cu.usbmodem1421", 9600); // Arduino nº2
   video = new Capture(this, width, height);
   video.start();
 }
@@ -147,7 +147,8 @@ void draw() {
     //println(b2);
   } 
   if (val.equals("twoholds")) {
-    trackColor = color(0, 255, 0); // we choose green because we are using only red and blue so it wouldn't interfiere
+    trackColor = color(0, 255, 0); // we choose green because we are using only red 
+//and blue so it wouldn't interfiere
     //println(r2);
     //println(g2);
     //println(b2);
@@ -165,7 +166,8 @@ void draw() {
   video.loadPixels();
   image(video, 0, 0);
 
-  // Before we begin searching, the "world record" for closest color is set to a high number that is easy for the first pixel to beat.
+  // Before we begin searching, the "world record" for closest color is 
+//set to a high number that is easy for the first pixel to beat.
   float worldRecord = 500; 
 
   // XY coordinate of closest color
@@ -186,7 +188,8 @@ void draw() {
       b2 = blue(trackColor);
 
       // Using euclidean distance to compare colors
-      float d = dist(r1, g1, b1, r2, g2, b2); // We are using the dist( ) function to compare the current color with the color we are tracking.
+      float d = dist(r1, g1, b1, r2, g2, b2); // We are using the dist( ) function
+ //to compare the current color with the color we are tracking.
       // If current color is more similar to tracked color than
       // closest color, save current location and current difference
       if (d < worldRecord) {
@@ -198,7 +201,8 @@ void draw() {
   }
 
   // We only consider the color found if its color distance is less than 10. 
-  // This threshold of 10 is arbitrary and you can adjust this number depending on how accurate you require the tracking to be.
+  // This threshold of 10 is arbitrary and you can adjust this number depending 
+//on how accurate you require the tracking to be.
   if (worldRecord < 20) { 
     // Draw a circle at the tracked pixel to check the program is working as we wanted
     fill(trackColor);
@@ -207,7 +211,8 @@ void draw() {
     ellipse(closestX, closestY, 16, 16);
 
 
-    float minDist = 10000; // loop to be looking for the best hold all the time the hand is not grabing a climbing hold
+    float minDist = 10000; // loop to be looking for the best hold all the time
+//the hand is not grabing a climbing hold
     int bestHold = 0;
     for (int i=0; i<4; i++) {
       distances[i] = dist(holds[i][0], holds[i][1], closestX, closestY);
