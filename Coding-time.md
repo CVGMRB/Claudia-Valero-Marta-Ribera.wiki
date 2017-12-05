@@ -34,6 +34,7 @@ void loop() {
   }
 
 if (buttonState1 == LOW && buttonState2 == LOW) {
+   // no hands hold
   Serial.println("d");
   }
 }
