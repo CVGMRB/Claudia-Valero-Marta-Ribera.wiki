@@ -1,7 +1,166 @@
 First of all we will set the code for the Arduino nº1 wich will control the press buttons, we want to know if the two hands are holding a climbing hold, if thats true, the user is not looking for any other hold so our sistem will do nothing. But when one hand ( left or right) is not grabbing any hold ( one of the buttons is not pressed), the arduino will send this information to processing.
 This is the code we use to do so with Arduino nº1 where we'll also intall the two press buttons that the user is going to wear in the globes.
 
-FOTO CODIGO ARDUINO BOTONES
+```javascript
+// Learning Processing
+// Daniel Shiffman
+// http://www.learningprocessing.com
+
+// Example 16-11: Simple color tracking
+
+import processing.video.*;
+import processing.serial.*;
+import java.util.Arrays;
+
+
+// Variable for capture device
+Capture video;
+Serial myPort;
+Serial myPort2;
+// A variable for the color we are searching for.
+color trackColor; 
+String val;
+float r1;
+float r2;
+float b1;
+float b2;
+float g1;
+float g2;
+float[][] holds = {{0, 0}, {320, 0}, {320, 240}, {0, 240}}; // we set the x,y position of every climbing hold we set on the wall
+float[] distances = {1000, 1000, 1000, 1000};
+
+void setup() {
+  size(320, 240);
+  String portName = Serial.list()[0];
+  print(portName);
+  myPort = new Serial(this, "/dev/cu.usbmodem1411", 9600); //Arduino nº1 the one with the buttons
+  myPort2 = new Serial(this, "/dev/cu.usbmodem1421", 9600); // Arduino nº1 the one with the buzzers
+  video = new Capture(this, width, height);
+  video.start();
+}
+
+void captureEvent(Capture video) {
+  // Read image from the camera
+  video.read();
+}
+
+void draw() {
+
+  if ( (val = myPort.readStringUntil(ENTER)) == null )  return;
+  else  val = trim(val);
+  //println(val); 
+  if (val.equals("left")) {
+    trackColor = color(139, 30, 39);
+    //println(r2);
+    //println(g2);// to know the exact color we're tracking
+    //println(b2);
+  }
+  if (val.equals("right")) {
+    trackColor = color(51, 99, 124);
+    //println(r2);
+    //println(g2); to know the exact color we're tracking
+    //println(b2);
+  } 
+  if (val.equals("twoholds")) {
+    trackColor = color(0, 255, 0); // we choose green because we are using only red and blue so it wouldn't interfiere
+    //println(r2);
+    //println(g2);
+    //println(b2);
+  }
+  if (val.equals("d")) {
+    trackColor = color(0, 255, 0);
+    //println(r2);
+    //println(g2);
+    //println(b2);
+  } //else {
+    //println("Not equal");  // This line will not print
+  //}
+
+
+  video.loadPixels();
+  image(video, 0, 0);
+
+  // Before we begin searching, the "world record" for closest color is set to a high number that is easy for the first pixel to beat.
+  float worldRecord = 500; 
+
+  // XY coordinate of closest color
+  int closestX = 0;
+  int closestY = 0;
+
+  // Begin loop to walk through every pixel
+  for (int x = 0; x < video.width; x ++ ) {
+    for (int y = 0; y < video.height; y ++ ) {
+      int loc = x + y*video.width;
+      // What is current color
+      color currentColor = video.pixels[loc];
+      r1 = red(currentColor);
+      g1 = green(currentColor);
+      b1 = blue(currentColor);
+      r2 = red(trackColor);
+      g2 = green(trackColor);
+      b2 = blue(trackColor);
+
+      // Using euclidean distance to compare colors
+      float d = dist(r1, g1, b1, r2, g2, b2); // We are using the dist( ) function to compare the current color with the color we are tracking.
+      // If current color is more similar to tracked color than
+      // closest color, save current location and current difference
+      if (d < worldRecord) {
+        worldRecord = d;
+        closestX = x;
+        closestY = y;
+      }
+    }
+  }
+
+  // We only consider the color found if its color distance is less than 10. 
+  // This threshold of 10 is arbitrary and you can adjust this number depending on how accurate you require the tracking to be.
+  if (worldRecord < 20) { 
+    // Draw a circle at the tracked pixel to check the program is working as we wanted
+    fill(trackColor);
+    strokeWeight(4.0);  
+    stroke(0);
+    ellipse(closestX, closestY, 16, 16);
+
+
+    float minDist = 10000; // loop to be looking for the best hold all the time the hand is not grabing a climbing hold
+    int bestHold = 0;
+    for (int i=0; i<4; i++) {
+      distances[i] = dist(holds[i][0], holds[i][1], closestX, closestY);
+      if (distances[i]<minDist) {
+        minDist = distances[i];
+        bestHold = i;
+      }
+    }
+    println(bestHold);
+    line(closestX, closestY, holds[bestHold][0], holds[bestHold][1]); //line between besthold and hand
+
+
+    if (val.equals("right")||val.equals("left")) { // conditions to make the best hold beep
+      if (bestHold==0) {
+        myPort2.write(65);
+      }
+      if (bestHold==1) {
+        myPort2.write(70);
+      }
+      if (bestHold==2) {
+        myPort2.write(67);
+      }
+      if (bestHold==3) {
+        myPort2.write(68);
+      }
+      if (bestHold !=0 || bestHold !=1 || bestHold !=2 || bestHold !=3) {
+        myPort2.write(69);
+      }
+    }
+  }
+  
+  //  void mousePressed() { // not needed just to try until define the color you want to track
+      // Save color where the mouse is clicked in trackColor variable
+    //  int loc = mouseX + mouseY*video.width;
+     // trackColor = video.pixels[loc];
+    //}
+}
+```
 
 Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
 
