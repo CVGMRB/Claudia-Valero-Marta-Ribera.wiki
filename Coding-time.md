@@ -21,22 +21,25 @@ void loop() {
   
   delay (100);// to not saturate the processing with all the data we are sending 
   
-  if (buttonState1 == HIGH && buttonState2 == HIGH) { //condition if the user is not moving
-    // 2 hands holds
+  if (buttonState1 == HIGH && buttonState2 == HIGH) { //condition if the user is
+  //not moving
+  // 2 hands holds
     Serial.println("twoholds");
   }
-  if (buttonState2 == LOW && buttonState1 == HIGH) { //condition if the user is looking  
-// for a new climbing hold to keep going up the wall
-    // 1 hand hold
+  if (buttonState2 == LOW && buttonState1 == HIGH) { //condition if the user is 
+  //looking for a new climbing hold to keep going up the wall
+  // 1 hand hold
     Serial.println("right");
   }
 
-  if (buttonState1 == LOW && buttonState2 == HIGH) {//condition if the user is looking for a new climbing hold //to keep going up the wall
-    // 1 hand hold
+  if (buttonState1 == LOW && buttonState2 == HIGH) {//condition if the user is 
+  //looking for a new climbing hold to keep going up the wall
+  // 1 hand hold
     Serial.println("left");
   }
 
-  if (buttonState1 == LOW && buttonState2 == LOW) {//condition if the user is not climbing 
+  if (buttonState1 == LOW && buttonState2 == LOW) {//condition if the user is 
+  //not climbing 
     Serial.println("d");
   }
 }
