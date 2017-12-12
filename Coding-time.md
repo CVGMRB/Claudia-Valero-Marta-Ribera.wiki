@@ -2,7 +2,6 @@ First of all we will set the code for the Arduino nº1 wich will control the pre
 This is the code we use to do so with Arduino nº1 where we'll also intall the two press buttons that the user is going to wear in the globes.
 
 ```javascript
-int val;
 int but1 = 13; // Declare button1 in pin number 13
 int but2 = 11; // Declare button2 in pin number 11
 int buttonState1 = 0;// declare the state of the button on 0 to start
@@ -16,7 +15,8 @@ void setup() {
 }
 
 void loop() {
-  buttonState1 = digitalRead(but1); // 
+// update buttonStates reading the inputs of the buttons
+  buttonState1 = digitalRead(but1); 
   buttonState2 = digitalRead(but2);
   
   delay (100);// to not saturate the processing with all the data we are sending 
@@ -44,9 +44,12 @@ void loop() {
   }
 }
 
-
 ```
+And this is the circuit we made for this part of the code.
+
 Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
+
+
 ```javascript
 #include "pitches.h"
 
