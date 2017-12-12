@@ -6,6 +6,6 @@ We propose to implement an interactive system in the climbing walls to promote t
 
 This is the flow diagram we establish to begin with
 
-![](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/blob/foto/Untitled%20Diagram.png)
+![](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/blob/foto/Untitled%20Diagram%20(1).png)
 
 
