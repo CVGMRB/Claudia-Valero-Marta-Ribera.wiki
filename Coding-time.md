@@ -73,7 +73,8 @@ void loop() {
       noTone(6);
       noTone(7);
     }
-    if (val == 'F') {
+    if (val == 'F') { // processing use some letter by it self, sometimes
+  // it can gave error, change the letter solve the problem
       tone(5, 2500); // buzzer in the pin 4
       noTone(4);
       noTone(6);
