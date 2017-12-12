@@ -105,23 +105,15 @@ And this is the circuit we made with Arduino for this code.
 
 ![](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/blob/foto/C4.png)
 
-Then, we program all the code in processing for reading the information from de Arduino nº1 and to send all the information necessary to make the components intalled in the Arduino nº2 work.
+Then, we program all the code in processing for reading the information from de Arduino nº1 and to send all the information necessary to make the components intaled in the Arduino nº2 work.
 
 ```javascript
-// Learning Processing
-// Daniel Shiffman
-// http://www.learningprocessing.com
+import processing.video.*; //library needed for video function
+import processing.serial.*; //library needed for comunication Arduino-Processing-Arduino 
+import java.util.Arrays;    //librery needed for array
 
-// Example 16-11: Simple color tracking
-
-import processing.video.*;
-import processing.serial.*;
-import java.util.Arrays;
-
-
-// Variable for capture device
-Capture video;
-Serial myPort;
+Capture video; // Variable for capture device
+Serial myPort; // Declare the ports we are going to need
 Serial myPort2;
 // A variable for the color we are searching for.
 color trackColor; 
@@ -132,63 +124,58 @@ float b1;
 float b2;
 float g1;
 float g2;
-float[][] holds = {{0, 0}, {320, 0}, {320, 240}, {0, 240}};//we set the x,y position
-float[] distances = {1000, 1000, 1000, 1000}; //of every climbing hold we set 
-                                              // on the wall
+float[][] holds = {{0, 0}, {320, 0}, {320, 240}, {0, 240}}; //array with positions
+  // (x,y) of the climbing holds to test that all is working we used the
+  // coordenates of the screen corners
+float[] distances = {1000, 1000, 1000, 1000}; //distance in it will work
+
 void setup() {
-  size(320, 240);
-  String portName = Serial.list()[0];
-  print(portName);
-  myPort = new Serial(this, "/dev/cu.usbmodem1411", 9600); //Arduino nº1 
-  myPort2 = new Serial(this, "/dev/cu.usbmodem1421", 9600); // Arduino nº2
-  video = new Capture(this, width, height);
+  size(320, 240); //size of the window we will use for color tracking
+  String portName = Serial.list()[0]; //to know what ports are available
+  print(portName); 
+  myPort = new Serial(this, "/dev/cu.usbmodem1411", 9600); //assign a port to an Arduino
+  myPort2 = new Serial(this, "/dev/cu.usbmodem1421", 9600); //assign a port to an Arduino
+  video = new Capture(this, width, height); // starts capturing video function
   video.start();
+  // Start off tracking for red to check if its working the color tracking
+  //trackColor = color(255, 0, 0);
 }
 
 void captureEvent(Capture video) {
-  // Read image from the camera
+  // Read image from the camera 
   video.read();
 }
 
 void draw() {
 
-  if ( (val = myPort.readStringUntil(ENTER)) == null )  return;
+  if ( (val = myPort.readStringUntil(ENTER)) == null )  return; //to avoid an
+  // infinite String and overlap 
   else  val = trim(val);
-  //println(val); 
-  if (val.equals("left")) {
-    trackColor = color(139, 30, 39);
-    //println(r2);
-    //println(g2);// to know the exact color we're tracking
-    //println(b2);
+  //println(val); // to check what are we recibing
+  if (val.equals("left")) { // if this condition run, means that right hand is
+  //looking for a new climbing hold so star tracking blue (right hand globe color)
+    trackColor = color(139, 30, 39); // rgb values that you can find in this code
   }
-  if (val.equals("right")) {
+  if (val.equals("right")) { // if this condition run, means that left hand is
+  //looking for a new climbing hold so star tracking red (left hand globe color)
     trackColor = color(51, 99, 124);
-    //println(r2);
-    //println(g2); to know the exact color we're tracking
-    //println(b2);
   } 
   if (val.equals("twoholds")) {
-    trackColor = color(0, 255, 0); // we choose green because we are using only red 
-//and blue so it wouldn't interfiere
-    //println(r2);
-    //println(g2);
-    //println(b2);
+    trackColor = color(0, 255, 0); // we don't want it to track anything so we 
+  // told it to look for pure green which is difficult to find
+    myPort2.write(71); // and to no make beep which correspond with this nº
   }
   if (val.equals("d")) {
     trackColor = color(0, 255, 0);
-    //println(r2);
-    //println(g2);
-    //println(b2);
-  } //else {
-    //println("Not equal");  // This line will not print
-  //}
+
+    myPort2.write(71);
+  } 
 
 
   video.loadPixels();
   image(video, 0, 0);
 
-  // Before we begin searching, the "world record" for closest color is 
-//set to a high number that is easy for the first pixel to beat.
+  // Before we begin searching, the "world record" for closest color is set to a high number that is easy for the first pixel to beat.
   float worldRecord = 500; 
 
   // XY coordinate of closest color
@@ -209,10 +196,10 @@ void draw() {
       b2 = blue(trackColor);
 
       // Using euclidean distance to compare colors
-      float d = dist(r1, g1, b1, r2, g2, b2); // We are using the dist( ) function
- //to compare the current color with the color we are tracking.
-      // If current color is more similar to tracked color than
-      // closest color, save current location and current difference
+      float d = dist(r1, g1, b1, r2, g2, b2); // We are using the dist( )
+   // function to compare the current color with the color we are tracking
+  // if current color is more similar to tracked color than closest color,
+  //save current location and current difference.
       if (d < worldRecord) {
         worldRecord = d;
         closestX = x;
@@ -222,18 +209,20 @@ void draw() {
   }
 
   // We only consider the color found if its color distance is less than 10. 
-  // This threshold of 10 is arbitrary and you can adjust this number depending 
-//on how accurate you require the tracking to be.
+  // This threshold of 10 is arbitrary and you can adjust this number
+  // depending on how accurate you require the tracking to be.
   if (worldRecord < 20) { 
-    // Draw a circle at the tracked pixel to check the program is working as we wanted
+  // Draw a circle at the tracked pixel useful to know if its working
+  //and what is exactly tracking 
     fill(trackColor);
-    strokeWeight(4.0);  
+    strokeWeight(4.0);
     stroke(0);
     ellipse(closestX, closestY, 16, 16);
 
 
-    float minDist = 10000; // loop to be looking for the best hold all the time
-//the hand is not grabing a climbing hold
+    float minDist = 10000; //loop to find best hold continuously
+   //running to check which is the nearest climbing hold to the 
+  // hand that is been tracked
     int bestHold = 0;
     for (int i=0; i<4; i++) {
       distances[i] = dist(holds[i][0], holds[i][1], closestX, closestY);
@@ -242,11 +231,13 @@ void draw() {
         bestHold = i;
       }
     }
-    println(bestHold);
-    line(closestX, closestY, holds[bestHold][0], holds[bestHold][1]); //line between besthold and hand
+    
+    line(closestX, closestY, holds[bestHold][0], holds[bestHold][1]);
+ //to know at all times which its taking as best hold to check it's ok
 
 
-    if (val.equals("right")||val.equals("left")) { // conditions to make the best hold beep
+    if (val.equals("right")||val.equals("left")) {
+      println (bestHold);
       if (bestHold==0) {
         myPort2.write(65);
       }
@@ -259,18 +250,10 @@ void draw() {
       if (bestHold==3) {
         myPort2.write(68);
       }
-      if (bestHold !=0 || bestHold !=1 || bestHold !=2 || bestHold !=3) {
-        myPort2.write(69);
-      }
     }
   }
-  
-  //  void mousePressed() { // not needed just to try until define the color you want to track
-      // Save color where the mouse is clicked in trackColor variable
-    //  int loc = mouseX + mouseY*video.width;
-     // trackColor = video.pixels[loc];
-    //}
 }
+
 ```
 
 
