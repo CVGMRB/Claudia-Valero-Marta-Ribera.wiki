@@ -46,6 +46,7 @@ void loop() {
 
 ```
 And this is the circuit we made for this part of the code.
+![](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/blob/foto/Claudia1.png)
 
 Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
 
