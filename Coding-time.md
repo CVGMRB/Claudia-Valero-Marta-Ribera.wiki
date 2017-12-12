@@ -101,6 +101,10 @@ void loop() {
   }
 }
 ````
+And this is the circuit we made with Arduino for this code.
+
+![](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/blob/foto/C4.png)
+
 Then, we program all the code in processing for reading the information from de Arduino nº1 and to send all the information necessary to make the components intalled in the Arduino nº2 work.
 
 ```javascript
