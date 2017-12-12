@@ -46,49 +46,53 @@ void loop() {
 
 ```
 And this is the circuit we made for this part of the code.
+
 ![](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/blob/foto/Claudia1.png)
 
 Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
 
 
 ```javascript
-#include "pitches.h"
+#include "pitches.h" //if you want the buzzers to sound diferent
+  //useful to check if everything is going as you want first
 
-int val;
+int val; // initialize variable val
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(9600); //Processing-Arduino comunication
 }
 
 void loop() {
-  // buzzers attached to a climbing hold
+  // buzzers attached to a climbing hold 
   if (Serial.available()) {
-    val = Serial.read();
-    if (val == 'A') {
-      tone(4, 2500);
+    val = Serial.read(); // depending on the value it read,one 
+  //different buzzer would beep
+    if (val == 'A') { // using A which equals 65 in UTF-8, we 
+  // use it to prevent data overlap and make comunication better
+      tone(4, 2500); // buzzer in the pin 4
       noTone(5);
       noTone(6);
       noTone(7);
     }
     if (val == 'F') {
-      tone(5, 2500);
+      tone(5, 2500); // buzzer in the pin 4
       noTone(4);
       noTone(6);
       noTone(7);
     }
     if (val == 'C') {
-      tone (6, 2500);
+      tone (6, 2500); // buzzer in the pin 4
       noTone(5);
       noTone(4);
       noTone(7);
     }
     if (val == 'D') {
-      tone(7, 2500);
+      tone(7, 2500); // buzzer in the pin 4
       noTone(5);
       noTone(6);
       noTone(4);
     }
     if (val == 'E') { //condition to stop beeping
-      noTone(4);
+      noTone(4); // any buzzer beep
       noTone(5);
       noTone(6);
       noTone(7);
