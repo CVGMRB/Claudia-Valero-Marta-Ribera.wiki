@@ -3,41 +3,45 @@ This is the code we use to do so with Arduino nº1 where we'll also intall the t
 
 ```javascript
 int val;
-int but1 = 13;
-int but2 = 11;
-int buttonState1 = 0;
-int buttonState2 = 0;
+int but1 = 13; // Declare button1 in pin number 13
+int but2 = 11; // Declare button2 in pin number 11
+int buttonState1 = 0;// declare the state of the button on 0 to start
+int buttonState2 = 0;// declare the state of the button on 0 to start
+
 void setup() {
-  Serial.begin(9600);
-  pinMode(but1, INPUT);
+
+  Serial.begin(9600); // to make posible the comunication with processing
+  pinMode(but1, INPUT); // declare buttons as an input
   pinMode(but2, INPUT);
 }
 
 void loop() {
-  buttonState1 = digitalRead(but1); 
+  buttonState1 = digitalRead(but1); // 
   buttonState2 = digitalRead(but2);
-  // conditions to initiate the color tracking
-  if (buttonState1 == HIGH && buttonState2 == HIGH) {
+  
+  delay (100);// to not saturate the processing with all the data we are sending 
+  
+  if (buttonState1 == HIGH && buttonState2 == HIGH) { //condition if the user is not moving
     // 2 hands holds
     Serial.println("twoholds");
   }
-
-
-  if (buttonState2 == LOW && buttonState1 == HIGH) {
+  if (buttonState2 == LOW && buttonState1 == HIGH) { //condition if the user is looking  
+// for a new climbing hold to keep going up the wall
     // 1 hand hold
     Serial.println("right");
   }
 
-  if (buttonState1 == LOW && buttonState2 == HIGH) {
+  if (buttonState1 == LOW && buttonState2 == HIGH) {//condition if the user is looking for a new climbing hold //to keep going up the wall
     // 1 hand hold
     Serial.println("left");
   }
 
-if (buttonState1 == LOW && buttonState2 == LOW) {
-   // no hands hold
-  Serial.println("d");
+  if (buttonState1 == LOW && buttonState2 == LOW) {//condition if the user is not climbing 
+    Serial.println("d");
   }
 }
+
+
 ```
 Next we will set the code in Arduino nº2 to make the buzzers beep when the hand of the user is near.
 ```javascript
