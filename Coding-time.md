@@ -175,7 +175,8 @@ void draw() {
   video.loadPixels();
   image(video, 0, 0);
 
-  // Before we begin searching, the "world record" for closest color is set to a high number that is easy for the first pixel to beat.
+  // Before we begin searching, the "world record" for closest color is 
+  //set to a high number that is easy for the first pixel to beat.
   float worldRecord = 500; 
 
   // XY coordinate of closest color
@@ -236,9 +237,11 @@ void draw() {
  //to know at all times which its taking as best hold to check it's ok
 
 
-    if (val.equals("right")||val.equals("left")) {
+    if (val.equals("right")||val.equals("left")) { //condition to make 
+  //the buzzers beep when a hand is looking for a hold.
       println (bestHold);
-      if (bestHold==0) {
+      if (bestHold==0) { // depending of the value of bestHold in the array
+  // it would send a number to Arduino and make the correct buzzer beep
         myPort2.write(65);
       }
       if (bestHold==1) {
