@@ -10,5 +10,7 @@ We are two ELISAVA students trying to do something cool and meaninful with ardui
 
 [Coding time](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/Coding-time)
 
+[Video](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/Video)
+
 [References](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/References)
 
