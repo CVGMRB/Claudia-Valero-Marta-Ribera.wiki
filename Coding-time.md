@@ -1,4 +1,6 @@
-First of all we will set the code for the Arduino nº1 wich will control the press buttons, we want to know if the two hands are holding a climbing hold, if thats true, the user is not looking for any other hold so our sistem will do nothing. But when one hand ( left or right) is not grabbing any hold ( one of the buttons is not pressed), the arduino will send this information to processing.
+This diagram shows in a simple way what would be the necessary assembly to make this project work.
+
+First of all we will set the code for the Arduino nº1 which will control the press buttons, we want to know if the two hands are holding a climbing hold, if thats true, the user is not looking for any other hold so our system will do nothing. But when one hand ( left or right) is not grabbing any hold ( one of the buttons is not pressed), the Arduino will send this information to processing.
 This is the code we use to do so with Arduino nº1 where we'll also install the two press buttons that the user is going to wear in the gloves.
 
 ```javascript
