@@ -12,5 +12,7 @@ We are two ELISAVA students trying to do something cool and meaninful with ardui
 
 [Video](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/Video)
 
+[Future improvements](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/Future-improvements)
+
 [References](https://github.com/CVGMRB/Claudia-Valero-Marta-Ribera/wiki/References)
 
