@@ -263,6 +263,7 @@ void draw() {
 
 ```
 
+Finally, let's assemble the circuit and check that it works!
 
 
 
